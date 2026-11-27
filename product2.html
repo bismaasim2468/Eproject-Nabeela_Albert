@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alberto Clocks | Products</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --gold:#e8b84f;
+ --gold2:#ffd77a;
+ --black:#080706;
+ --panel:#17110b;
+ --line:#76531d;
+}
+
+* {
+ box-sizing:border-box;
+}
+
+html {
+ scroll-behavior:smooth;
+}
+
+body {
+ margin:0;
+ padding:0;
+ width:100%;
+ overflow-x:hidden;
+ color:#f7f1e7;
+ font-family:'Poppins',Arial,sans-serif;
+ background:
+  linear-gradient(rgba(8,7,6,.82),rgba(8,7,6,.88)),
+  url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=2000&q=85') center center/cover fixed;
+}
+
+/* ================= NAVBAR OVERLAP FIX ================= */
+
+.navbar {
+ position:relative !important;
+ top:auto !important;
+ left:auto !important;
+ width:100%;
+ z-index:1000;
+ background:#080706;
+ border-bottom:1px solid #a77a2b;
+ min-height:82px;
+ padding:12px 0;
+ margin:0;
+ display:flex;
+}
+
+.navbar .container-fluid {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.navbar-brand {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:0;
+ padding:5px 0;
+ color:#f6d17b !important;
+ text-decoration:none;
+ font:700 30px/.8 'Cormorant Garamond',serif;
+ letter-spacing:2px;
+ white-space:nowrap;
+}
+
+.navbar-brand span {
+ display:block;
+ line-height:1;
+}
+
+.navbar-brand small {
+ display:block;
+ font:700 9px 'Poppins',sans-serif;
+ letter-spacing:3px;
+ margin-top:8px;
+ color:#f5c45c;
+}
+
+.crown-logo {
+ width:42px;
+ height:42px;
+ flex-shrink:0;
+ fill:#e8b84f;
+ filter:drop-shadow(0 0 5px #e8b84f66);
+}
+
+.navbar .navbar-collapse {
+ align-items:center;
+}
+
+.navbar .navbar-nav {
+ gap:5px;
+}
+
+.navbar .nav-link {
+ color:#fff !important;
+ font-size:11px;
+ font-weight:600;
+ letter-spacing:1px;
+ padding:12px 10px !important;
+ transition:all .3s ease;
+ position:relative;
+}
+
+.navbar .nav-link::after {
+ content:"";
+ position:absolute;
+ left:10px;
+ bottom:5px;
+ width:0;
+ height:1px;
+ background:var(--gold2);
+ transition:width .3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+ color:var(--gold2) !important;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+ width:calc(100% - 20px);
+}
+
+.navbar-toggler {
+ border:1px solid var(--gold);
+ padding:7px 10px;
+}
+
+.navbar-toggler:focus {
+ box-shadow:0 0 0 3px #e8b84f33;
+}
+
+.navbar-toggler-icon {
+ filter:invert(1);
+}
+
+.visitors {
+ color:#e8c777;
+ font-size:11px;
+ white-space:nowrap;
+ margin-left:15px;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 60px 0;
+    background:
+        linear-gradient(90deg,rgba(0,0,0,.80),rgba(0,0,0,.35)),
+        url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=2000&q=85')
+        center center/cover no-repeat;
+    border-bottom: 1px solid #a77a2b;
+    overflow: hidden;
+}
+
+.hero .container {
+ position:relative;
+ z-index:2;
+ animation:heroReveal 1.1s ease both;
+}
+
+@keyframes heroReveal {
+ from {
+  opacity:0;
+  transform:translateY(25px);
+ }
+ to {
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.eyebrow {
+ font-size:11px;
+ letter-spacing:5px;
+ color:#f4cf7b;
+ margin-bottom:12px;
+}
+
+.hero h1 {
+ font:600 clamp(42px,6vw,65px)/1.05 'Cormorant Garamond',serif;
+ margin:10px 0;
+}
+
+.hero h1 span {
+ color:var(--gold2);
+}
+
+.hero p {
+ color:#e8dfd0;
+ font-size:13px;
+ letter-spacing:1px;
+ margin-top:12px;
+}
+
+/* ================= PRODUCTS ================= */
+
+main {
+ padding-bottom:35px;
+}
+
+.section-head {
+ margin:38px 0 20px;
+}
+
+.section-head h2 {
+ font:600 34px 'Cormorant Garamond',serif;
+ color:#ffd06a;
+}
+
+.section-head p {
+ font-size:11px;
+ color:#b9aa91;
+ letter-spacing:1px;
+}
+
+.filters {
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:20px 0 26px;
+}
+
+.filter-btn {
+ border:1px solid #a77a2b;
+ background:transparent;
+ color:#f5d58d;
+ border-radius:30px;
+ padding:9px 18px;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1px;
+ transition:all .3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+ background:linear-gradient(135deg,#f7d27a,#d99b32);
+ color:#140e05;
+}
+
+.searchbox {
+ background:#17110b;
+ border:1px solid #76531d;
+ color:#fff;
+ border-radius:30px;
+ padding:12px 18px;
+ font-size:12px;
+}
+
+.searchbox::placeholder {
+ color:#b9aa91;
+}
+
+.searchbox:focus {
+ background:#17110b;
+ color:white;
+ border-color:var(--gold);
+ box-shadow:0 0 0 .15rem #e8b84f33;
+}
+
+.product-card {
+ height:100%;
+ background:#17110b;
+ border:1px solid #73511d;
+ border-radius:10px;
+ overflow:hidden;
+ transition:.3s ease;
+}
+
+.product-card:hover {
+ transform:translateY(-6px);
+ border-color:#f3c45f;
+ box-shadow:0 12px 28px #0009;
+}
+
+.product-img {
+ height:245px;
+ width:100%;
+ object-fit:cover;
+ display:block;
+ filter:saturate(.85);
+ transition:transform .5s ease;
+}
+
+.product-card:hover .product-img {
+ transform:scale(1.04);
+}
+
+.product-card {
+ position:relative;
+}
+
+.product-card .product-img {
+ position:relative;
+}
+
+.product-info {
+ position:relative;
+ z-index:1;
+ padding:16px;
+ background:#17110b;
+}
+
+.product-info h3 {
+ font:600 23px 'Cormorant Garamond',serif;
+ color:#ffe0a0;
+ margin:0 0 3px;
+}
+
+.category-label {
+ font-size:9px;
+ letter-spacing:1.5px;
+ color:#bca77f;
+ text-transform:uppercase;
+}
+
+.price {
+ color:#ffd06a;
+ font-weight:700;
+ font-size:15px;
+ margin:12px 0;
+}
+
+.old {
+ color:#8c806d;
+ text-decoration:line-through;
+ font-size:11px;
+ margin-left:7px;
+}
+
+.add-btn {
+ width:100%;
+ border:1px solid #c99a42;
+ background:linear-gradient(135deg,#f7d27a,#d99b32);
+ color:#140e05;
+ border-radius:4px;
+ padding:10px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+ transition:.3s ease;
+}
+
+.add-btn:hover {
+ background:#fff;
+ transform:translateY(-2px);
+}
+
+.sale {
+ position:absolute;
+ top:13px;
+ left:13px;
+ z-index:2;
+ background:#e8b84f;
+ color:#130e06;
+ font-size:9px;
+ font-weight:800;
+ padding:6px 10px;
+ letter-spacing:1px;
+}
+
+/* ================= ABOUT ================= */
+
+#about {
+ padding-top:20px;
+ padding-bottom:30px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+ margin-top:45px;
+ padding:45px 0 20px;
+ background:linear-gradient(120deg,#090806,#1b1309,#080706);
+ border-top:1px solid #bd9145;
+ color:#bfb19a;
+}
+
+.footer-logo {
+ font:700 35px 'Cormorant Garamond',serif;
+ color:#f4ce78;
+ letter-spacing:3px;
+ margin-bottom:0;
+}
+
+.section-label {
+ color:#d6ad5b;
+ font-size:10px;
+ letter-spacing:3px;
+ margin-bottom:18px;
+}
+
+.footer-description {
+ font-size:12px;
+ line-height:1.9;
+ max-width:350px;
+}
+
+.footer h5 {
+ font:600 19px 'Cormorant Garamond',serif;
+ color:#f4ce78;
+ margin-bottom:20px;
+}
+
+.social-links {
+ display:flex;
+ gap:12px;
+}
+
+.social-links a {
+ width:35px;
+ height:35px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border:1px solid #a77a2b;
+ border-radius:50%;
+ color:#e8c777;
+ text-decoration:none;
+ transition:.3s ease;
+}
+
+.social-links a:hover {
+ background:#e8b84f;
+ color:#080706;
+ transform:translateY(-4px);
+}
+
+.footer-links {
+ list-style:none;
+ padding:0;
+ margin:0;
+}
+
+.footer-links li {
+ margin-bottom:12px;
+}
+
+.footer-links a {
+ color:#bfb19a;
+ text-decoration:none;
+ font-size:11px;
+ transition:.3s ease;
+}
+
+.footer-links a:hover {
+ color:#ffd77a;
+ padding-left:5px;
+}
+
+.footer-contact {
+ font-size:11px;
+ margin-bottom:14px;
+ line-height:1.7;
+}
+
+.footer-contact i {
+ color:#e8b84f;
+ margin-right:8px;
+}
+
+.copyright {
+ border-top:1px solid #76531d;
+ margin-top:35px;
+ padding-top:20px;
+ text-align:center;
+ font-size:10px;
+ color:#9f927d;
+}
+
+.cart-count {
+ color:#ffd06a;
+}
+
+/* ================= RESPONSIVE FIXES ================= */
+
+@media (max-width:991px) {
+
+ .navbar {
+  min-height:75px;
+ }
+
+ .navbar .navbar-collapse {
+  width:100%;
+  flex-basis:100%;
+  padding:15px 0 8px;
+  background:#080706;
+ }
+
+ .navbar .navbar-nav {
+  align-items:flex-start !important;
+  gap:0;
+ }
+
+ .navbar .nav-link {
+  padding:11px 5px !important;
+ }
+
+ .navbar .nav-link::after {
+  display:none;
+ }
+
+ .visitors {
+  margin:12px 5px 5px;
+ }
+
+ .hero {
+  min-height:290px;
+ }
+}
+
+@media(max-width:575px) {
+
+ .navbar {
+  padding:10px 0;
+ }
+
+ .navbar-brand {
+  font-size:25px;
+ }
+
+ .crown-logo {
+  width:35px;
+  height:35px;
+ }
+
+ .navbar-brand small {
+  font-size:8px;
+  letter-spacing:2px;
+ }
+
+ .hero {
+  min-height:250px;
+  padding:35px 0;
+  background-position:center;
+ }
+
+ .hero h1 {
+  font-size:42px;
+ }
+
+ .hero p {
+  font-size:10px;
+ }
+
+ .eyebrow {
+  font-size:9px;
+  letter-spacing:3px;
+ }
+
+ .product-img {
+  height:210px;
+ }
+
+ .filter-btn {
+  padding:8px 12px;
+  font-size:9px;
+ }
+
+ .section-head h2 {
+  font-size:29px;
+ }
+
+ .footer {
+  text-align:center;
+ }
+
+ .footer-description {
+  margin:auto;
+ }
+
+ .social-links {
+  justify-content:center;
+ }
+
+ .footer-contact {
+  justify-content:center;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,
+ *::before,
+ *::after {
+  animation-duration:.01ms !important;
+  transition-duration:.01ms !important;
+  scroll-behavior:auto !important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container-fluid px-3 px-lg-4">
+
+<a class="navbar-brand" href="index.html">
+
+<svg class="crown-logo"
+ xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 64 64"
+ role="img"
+ aria-label="Alberto crown logo">
+
+ <path d="M8 18 L20 29 L30 10 L42 29 L56 18 L50 46 L14 46 Z"/>
+ <path d="M14 51 H50 V56 H14 Z"/>
+ <circle cx="8" cy="16" r="4"/>
+ <circle cx="30" cy="8" r="4"/>
+ <circle cx="56" cy="16" r="4"/>
+
+</svg>
+
+<span>
+ALBERTO
+<small>WATCH COMPANY</small>
+</span>
+
+</a>
+
+<button class="navbar-toggler"
+ type="button"
+ data-bs-toggle="collapse"
+ data-bs-target="#mainNavbar"
+ aria-controls="mainNavbar"
+ aria-expanded="false"
+ aria-label="Toggle navigation">
+
+ <span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="mainNavbar">
+
+<ul class="navbar-nav mx-auto align-items-lg-center">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="products.html">Products</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="technology.html">Technology</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="store-locator.html">Store Locator</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="support.html">Support</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="gallery.html">Gallery</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="about.html">About Us</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="contact.html">Contact Us</a>
+</li>
+
+</ul>
+
+<div class="visitors">
+<i class="bi bi-people-fill"></i>
+Visitors: 1247
+</div>
+
+</div>
+</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<header class="hero">
+<div class="container">
+
+<div class="eyebrow">EST. 1985 · TIMELESS DESIGN</div>
+
+<h1>THE ART OF <span>TIMELESS</span><br>ELEGANCE</h1>
+
+<p>DISCOVER THE ALBERTO WATCH COLLECTION</p>
+
+</div>
+</header>
+
+<!-- ================= PRODUCTS ================= -->
+
+<main class="container" id="products">
+
+<div class="section-head text-center">
+<h2>OUR EXCLUSIVE COLLECTION</h2>
+<p>TIMELESS PIECES. DISTINCTIVE STYLE.</p>
+</div>
+
+<!-- SEARCH -->
+
+<div class="row mb-3">
+<div class="col-md-6 col-lg-5 mx-auto">
+<input id="search" class="form-control searchbox" placeholder="Search your favourite watch...">
+</div>
+</div>
+
+<!-- CATEGORY BUTTONS -->
+
+<div class="filters justify-content-center" id="filters">
+
+<button class="filter-btn active" data-filter="all">ALL COLLECTIONS</button>
+<button class="filter-btn" data-filter="men">MEN</button>
+<button class="filter-btn" data-filter="women">WOMEN</button>
+<button class="filter-btn" data-filter="kids">KIDS</button>
+<button class="filter-btn" data-filter="couple">COUPLES</button>
+<button class="filter-btn" data-filter="royal">ROYAL</button>
+<button class="filter-btn" data-filter="fashion">FASHION</button>
+
+</div>
+
+<!-- PRODUCT CARDS -->
+
+<div class="row g-4" id="productGrid">
+
+<!-- MEN -->
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="men">
+<article class="product-card position-relative">
+<span class="sale">FEATURED</span>
+<img class="product-img" src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85" alt="Men's watch">
+<div class="product-info">
+<h3>Midnight Steel</h3>
+<div class="category-label">Men · Sport Edition</div>
+<div class="price">Rs. 12,500 <span class="old">Rs. 15,000</span></div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="men">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85" alt="Men's watch">
+<div class="product-info">
+<h3>Heritage Chrono</h3>
+<div class="category-label">Men · Heritage</div>
+<div class="price">Rs. 14,500</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<!-- WOMEN -->
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="women">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1526045431048-f857369baa09?auto=format&fit=crop&w=900&q=85" alt="Women's watch">
+<div class="product-info">
+<h3>Petite Lumière</h3>
+<div class="category-label">Women · Classic</div>
+<div class="price">Rs. 9,500</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="women">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=900&q=85" alt="Women's gold watch">
+<div class="product-info">
+<h3>Golden Grace</h3>
+<div class="category-label">Women · Luxury Gold</div>
+<div class="price">Rs. 11,000</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<!-- KIDS -->
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="kids">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=900&q=85" alt="Kids wristwatch">
+<div class="product-info">
+<h3>Little Explorer</h3>
+<div class="category-label">Kids · Everyday</div>
+<div class="price">Rs. 3,500</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="kids">
+<article class="product-card">
+<img class="product-img" src="https://media.lucardi.nl/cdn-cgi/image/format%3Dauto%2Cwidth%3D1280%2Cheight%3D1280%2Cquality%3D80/md/1055382_md/Q-%26-Q-Kinder-Horloge-VR41J002Y.jpg" alt="Kids wristwatch">
+<div class="product-info">
+<h3>Mini Classic</h3>
+<div class="category-label">Kids · Everyday</div>
+<div class="price">Rs. 2,900</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<!-- COUPLES -->
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="couple">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Couple watch">
+<div class="product-info">
+<h3>Forever Pair</h3>
+<div class="category-label">Couples · Matching Set</div>
+<div class="price">Rs. 18,500</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="couple">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=85" alt="Couple watch set">
+<div class="product-info">
+<h3>Our Moments</h3>
+<div class="category-label">Couples · Classic Duo</div>
+<div class="price">Rs. 20,000</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<!-- ROYAL -->
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="royal">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85" alt="Royal gold watch">
+<div class="product-info">
+<h3>Royal Sovereign</h3>
+<div class="category-label">Royal · Gold Reserve</div>
+<div class="price">Rs. 25,000</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="royal">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=85" alt="Premium royal watch">
+<div class="product-info">
+<h3>Imperial Craft</h3>
+<div class="category-label">Royal · Masterpiece</div>
+<div class="price">Rs. 28,500</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<!-- FASHION -->
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="fashion">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=900&q=85" alt="Fashion watch">
+<div class="product-info">
+<h3>Timeless Bond</h3>
+<div class="category-label">Fashion · Signature</div>
+<div class="price">Rs. 13,500</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+<div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="fashion">
+<article class="product-card">
+<img class="product-img" src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=85" alt="Modern fashion watch">
+<div class="product-info">
+<h3>Celestial Style</h3>
+<div class="category-label">Fashion · Modern</div>
+<div class="price">Rs. 16,000</div>
+<button class="add-btn">ADD TO CART</button>
+</div>
+</article>
+</div>
+
+</div>
+</main>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="container text-center py-4" id="about">
+<div class="section-head">
+<h2>ABOUT ALBERTO</h2>
+<p>THE ART OF TIMELESS ELEGANCE</p>
+<p>Discover distinctive watch designs for every style and every moment.</p>
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-lg-4 col-md-6">
+
+<h2 class="footer-logo">ALBERTO</h2>
+
+<p class="section-label">WATCH COMPANY</p>
+
+<p class="footer-description">
+Defining timeless elegance through sophisticated
+watch designs. Discover the art of fine timekeeping
+with Alberto Watch Company.
+</p>
+
+<div class="social-links mt-4">
+
+<a href="https://www.facebook.com"><i class="bi bi-facebook"></i></a>
+<a href="https://www.instagram.com"><i class="bi bi-instagram"></i></a>
+<a href="http://twitter.com"><i class="bi bi-twitter-x"></i></a>
+<a href="https://www.youtube.com"><i class="bi bi-youtube"></i></a>
+
+</div>
+
+</div>
+
+<div class="col-lg-2 col-md-6">
+
+<h5>Quick Links</h5>
+
+<ul class="footer-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="product2.html">Products</a></li>
+<li><a href="technology.html">Technology</a></li>
+<li><a href="gallery2.html">Gallery</a></li>
+<li><a href="about.html">About Us</a></li>
+</ul>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<h5>Customer Care</h5>
+
+<ul class="footer-links">
+<li><a href="support.html">Customer Support</a></li>
+<li><a href="store-locator.html">Store Locator</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Terms & Conditions</a></li>
+</ul>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<h5>Get In Touch</h5>
+
+<p class="footer-contact">
+<i class="bi bi-geo-alt-fill"></i>
+New York, United States
+</p>
+
+<p class="footer-contact">
+<i class="bi bi-telephone-fill"></i>
++1 800 123 4567
+</p>
+
+<p class="footer-contact">
+<i class="bi bi-envelope-fill"></i>
+info@albertowatches.com
+</p>
+
+<p class="footer-contact">
+<i class="bi bi-clock-fill"></i>
+Mon - Sat: 9:00 AM - 9:00 PM
+</p>
+
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Alberto Watch Company. All Rights Reserved.
+Designed with Elegance.
+</div>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let cart = 0;
+
+// CATEGORY FILTER
+document.querySelectorAll('.filter-btn').forEach(btn => {
+
+ btn.addEventListener('click', () => {
+
+  document.querySelectorAll('.filter-btn').forEach(b => {
+   b.classList.remove('active');
+  });
+
+  btn.classList.add('active');
+
+  const filter = btn.dataset.filter;
+
+  document.querySelectorAll('.product-item').forEach(card => {
+
+   card.style.display =
+    (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+
+  });
+
+  document.getElementById('search').value = '';
+
+ });
+
+});
+
+// SEARCH
+document.getElementById('search').addEventListener('input', function() {
+
+ const query = this.value.toLowerCase();
+
+ document.querySelectorAll('.product-item').forEach(card => {
+
+  card.style.display =
+   card.innerText.toLowerCase().includes(query) ? '' : 'none';
+
+ });
+
+ document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.classList.remove('active');
+ });
+
+});
+
+// ADD TO CART
+document.querySelectorAll('.add-btn').forEach(btn => {
+
+ btn.addEventListener('click', () => {
+
+  cart++;
+
+  btn.textContent = 'ADDED ✓';
+
+  setTimeout(() => {
+   btn.textContent = 'ADD TO CART';
+  }, 1000);
+
+ });
+
+});
+</script>
+
+</body>
+</html>
